@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhakti Natural – Pure Freeze-Dried Fruit Powders</title>
+<style>
+:root{
+  --cream:#FFFDF9;--forest:#1A3E2D;--forest2:#2F6B4F;--sage:#8FAE92;
+  --gold:#C7A56A;--gold2:#d4b07a;--charcoal:#0B100D;--muted:#5a5a5a;
+  --border:#ddd8ce;--soft:#f0ebe2;--shadow:0 6px 28px rgba(26,62,45,.09);--radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+body{background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-1px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ANNOUNCE */
+.announce-bar{background:var(--forest);color:#fff;height:36px;overflow:hidden;display:flex;align-items:center;position:relative;z-index:1000;}
+.announce-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.announce-item{display:inline-flex;align-items:center;gap:8px;padding:0 40px;font-size:.78rem;font-weight:600;letter-spacing:.5px;}
+.announce-item span{color:var(--gold);font-weight:800;}
+
+/* NAV */
+nav{position:sticky;top:0;width:100%;z-index:999;background:rgba(255,253,249,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:66px;box-shadow:0 2px 14px rgba(26,62,45,.06);}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-img{height:42px;width:auto;object-fit:contain;}
+.logo-text{font-size:1.2rem;font-weight:900;color:var(--charcoal);text-transform:uppercase;letter-spacing:-.5px;}
+.logo-text span{color:var(--forest);}
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-weight:600;font-size:.88rem;transition:color .25s;position:relative;text-transform:uppercase;letter-spacing:.3px;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s;}
+.nav-links a:hover{color:var(--forest);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.cart-btn{position:relative;background:none;border:none;cursor:pointer;font-size:1.35rem;padding:6px;}
+.cart-badge{position:absolute;top:-2px;right:-2px;background:var(--forest);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.btn{padding:10px 22px;border-radius:8px;font-weight:700;cursor:pointer;border:none;transition:all .3s ease;font-size:.87rem;text-transform:uppercase;letter-spacing:.3px;}
+.btn-primary{width:100%;padding:12px 20px;font-weight:700;text-transform:uppercase;background:var(--forest);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:all .3s ease;box-shadow:0 3px 12px rgba(26,62,45,.22);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,62,45,.32);background:#163425;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 3px 12px rgba(199,165,106,.28);border-radius:8px;padding:12px 20px;font-weight:700;text-transform:uppercase;cursor:pointer;border:none;transition:all .3s ease;}
+.btn-gold:hover{transform:translateY(-2px);}
+.btn-outline{background:transparent;border:2px solid var(--forest);color:var(--forest);border-radius:8px;padding:10px 22px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:all .3s ease;}
+.btn-outline:hover{background:var(--forest);color:#fff;}
+.btn-sm{padding:8px 16px;font-size:.8rem;}
+
+.page{display:none;padding-top:0;}
+.page.active{display:block;}
+
+/* HERO SLIDER */
+.hero-slider{position:relative;width:100%;height:92vh;overflow:hidden;}
+.slides-track{display:flex;height:100%;transition:transform .8s cubic-bezier(.77,0,.175,1);}
+.hero-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,18,.72) 0%,rgba(10,30,18,.35) 55%,rgba(0,0,0,.05) 100%);}
+.hero-slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.slide-content{position:relative;z-index:2;padding:0 7%;max-width:700px;animation:fadeUp .8s ease forwards;}
+
+/* HERO LOGO */
+.hero-logo{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.hero-logo img{height:72px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 12px rgba(0,0,0,.3));}
+.hero-logo-divider{width:1.5px;height:44px;background:rgba(255,255,255,.35);}
+.hero-brand-text{display:flex;flex-direction:column;}
+.hero-brand-name{font-size:1.05rem;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:1.1;}
+.hero-brand-sub{font-size:.7rem;color:rgba(255,255,255,.65);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+
+.slide-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(199,165,106,.25);color:var(--gold);padding:6px 16px;border-radius:4px;font-size:.74rem;font-weight:800;letter-spacing:1px;margin-bottom:18px;text-transform:uppercase;border:1px solid rgba(199,165,106,.35);}
+.slide-content h1{font-size:3.4rem;font-weight:900;line-height:1.08;color:#fff;text-transform:uppercase;letter-spacing:-1.5px;margin-bottom:14px;}
+.slide-content h1 em{color:var(--gold);font-style:normal;}
+.slide-punch{font-size:.95rem;font-weight:800;color:rgba(255,255,255,.9);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;}
+.slide-sub{font-size:.95rem;color:rgba(255,255,255,.72);line-height:1.75;max-width:440px;margin-bottom:28px;}
+.slide-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.slide-btns .btn-primary{width:auto;padding:14px 30px;font-size:.9rem;}
+.slide-btns .btn-white{background:#fff;color:var(--forest);border:none;border-radius:8px;padding:14px 28px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:all .3s;font-size:.9rem;}
+.slide-btns .btn-white:hover{background:var(--gold);color:#fff;}
+.slider-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s;border:none;}
+.dot.active{background:#fff;width:28px;border-radius:5px;}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.slider-arrow:hover{background:rgba(255,255,255,.3);}
+.arrow-prev{left:24px;}
+.arrow-next{right:24px;}
+.slide-stats{display:flex;gap:20px;margin-top:32px;flex-wrap:wrap;}
+.slide-stat{text-align:center;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.2);}
+.slide-stat-num{font-size:1.3rem;font-weight:900;color:#fff;}
+.slide-stat-label{font-size:.68rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+
+/* TRUST */
+.trust-bar{background:var(--forest);padding:13px 5%;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px;}
+
+/* AS SEEN ON */
+.seen-bar{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 5%;display:flex;align-items:center;justify-content:center;}
+.seen-inner{display:flex;align-items:center;gap:48px;flex-wrap:wrap;justify-content:center;}
+.seen-label{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;}
+.seen-divider{width:1px;height:28px;background:var(--border);}
+.seen-item{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.seen-icon{font-size:1.3rem;}
+.seen-text{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.seen-stars{color:var(--gold);font-size:.85rem;font-weight:800;}
+.seen-count{font-size:.68rem;color:var(--muted);font-weight:600;}
+
+/* SECTION */
+section{padding:72px 5%;}
+.section-header{text-align:center;margin-bottom:46px;}
+.section-tag{display:inline-block;background:rgba(199,165,106,.12);color:var(--gold);padding:5px 14px;border-radius:4px;font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;border:1px solid rgba(199,165,106,.2);}
+.section-header h2{font-size:2rem;font-weight:900;color:var(--charcoal);margin-bottom:10px;}
+.section-header p{color:var(--muted);font-size:.93rem;max-width:510px;margin:0 auto;line-height:1.75;}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+.product-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease;cursor:pointer;position:relative;border:1px solid var(--border);}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 18px 48px rgba(26,62,45,.14);}
+.product-card:hover .prod-img{transform:scale(1.05);}
+.prod-badge{position:absolute;top:13px;left:13px;z-index:2;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;padding:4px 12px;border-radius:4px;font-size:.68rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
+.prod-img-wrap{height:255px;overflow:hidden;background:linear-gradient(135deg,#f6f1e8,#eee8de);display:flex;align-items:center;justify-content:center;}
+.prod-img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease;padding:14px;}
+.prod-body{padding:17px 19px 20px;}
+.prod-name{font-size:1rem;font-weight:900;color:#1a5c38;margin-bottom:3px;text-transform:uppercase;letter-spacing:-.3px;}
+.prod-tagline{font-size:.78rem;color:#4a5568;margin-bottom:10px;font-style:italic;}
+.prod-price{font-size:1.15rem;font-weight:900;color:#16a34a;margin-bottom:13px;}
+.prod-price s{font-size:.8rem;color:#9ca3af;font-weight:400;margin-left:5px;}
+.stars{color:var(--gold);font-size:.8rem;margin-bottom:8px;}
+.prod-actions{display:flex;flex-direction:column;width:100%;gap:8px;}
+
+/* DETAIL */
+.detail-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start;}
+.detail-img-box{background:linear-gradient(135deg,#f6f1e8,#eee8de);border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);}
+.detail-img-box img{width:100%;max-height:430px;object-fit:contain;}
+.detail-price{font-size:1.85rem;font-weight:900;color:var(--forest);margin:12px 0;}
+.detail-price s{font-size:.97rem;color:var(--muted);font-weight:400;margin-left:8px;}
+.weight-options{display:flex;gap:9px;margin:13px 0 19px;flex-wrap:wrap;}
+.w-btn{padding:7px 18px;border-radius:6px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-weight:700;font-size:.84rem;transition:all .25s;text-transform:uppercase;}
+.w-btn.active,.w-btn:hover{border-color:var(--forest);color:var(--forest);background:rgba(26,62,45,.05);}
+.qty-wrap{display:flex;align-items:center;gap:13px;margin:13px 0 21px;}
+.q-btn{width:34px;height:34px;border-radius:6px;border:1.5px solid var(--forest);background:#fff;font-size:1.15rem;cursor:pointer;color:var(--forest);font-weight:700;transition:all .25s;line-height:1;}
+.q-btn:hover{background:var(--forest);color:#fff;}
+.tab-btns{display:flex;border-bottom:1.5px solid var(--border);margin-bottom:18px;flex-wrap:wrap;}
+.tab-btn{padding:9px 16px;border:none;background:none;cursor:pointer;font-weight:700;font-size:.82rem;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .25s;text-transform:uppercase;letter-spacing:.3px;}
+.tab-btn.active{color:var(--forest);border-bottom-color:var(--forest);}
+.tab-pane{display:none;animation:fadeIn .3s;}
+.tab-pane.active{display:block;}
+.tab-pane p{color:var(--muted);line-height:1.8;font-size:.92rem;}
+.ben-list{list-style:none;}
+.ben-list li{padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;font-size:.9rem;}
+.ben-list li::before{content:'✓';color:var(--forest);font-weight:800;font-size:.93rem;margin-top:1px;}
+.use-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px;}
+.use-card{background:var(--soft);border-radius:8px;padding:11px 13px;display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;border:1px solid var(--border);}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.rev-card{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .3s ease;}
+.rev-card:hover{transform:translateY(-3px);}
+.rev-head{display:flex;align-items:center;gap:12px;margin-bottom:11px;}
+.rev-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--sage));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.92rem;}
+.rev-name{font-weight:800;font-size:.9rem;color:var(--charcoal);text-transform:uppercase;}
+.rev-loc{font-size:.74rem;color:var(--muted);}
+.rev-text{font-size:.85rem;color:var(--muted);line-height:1.7;}
+.rev-prod{font-size:.73rem;color:var(--forest);font-weight:700;margin-top:8px;text-transform:uppercase;}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+.blog-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .3s ease;}
+.blog-card:hover{transform:translateY(-5px);}
+.blog-img{height:180px;overflow:hidden;}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.blog-card:hover .blog-img img{transform:scale(1.06);}
+.blog-body{padding:17px 19px;}
+.blog-tag{font-size:.71rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+.blog-title{font-size:.95rem;font-weight:800;color:var(--charcoal);margin-bottom:6px;line-height:1.4;}
+.blog-excerpt{font-size:.81rem;color:var(--muted);line-height:1.65;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.about-img-stack{position:relative;height:450px;}
+.about-img-stack img:first-child{width:70%;border-radius:18px;position:absolute;top:0;left:0;box-shadow:var(--shadow);}
+.about-img-stack img:last-child{width:57%;border-radius:18px;position:absolute;bottom:0;right:0;box-shadow:var(--shadow);border:4px solid var(--cream);}
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px;}
+.val-card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 9px rgba(0,0,0,.04);border:1px solid var(--border);}
+.val-icon{font-size:1.4rem;margin-bottom:6px;}
+.val-card h4{font-size:.85rem;font-weight:800;color:var(--charcoal);margin-bottom:2px;text-transform:uppercase;}
+.val-card p{font-size:.76rem;color:var(--muted);}
+.why-card{background:#fff;border-radius:14px;padding:24px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease;}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(26,62,45,.11);}
+.why-icon{font-size:2.2rem;margin-bottom:10px;}
+.why-card h4{font-size:.92rem;font-weight:800;color:var(--charcoal);margin-bottom:6px;text-transform:uppercase;}
+.why-card p{font-size:.82rem;color:var(--muted);line-height:1.65;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;max-width:840px;margin:0 auto;}
+.c-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px;}
+.c-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--forest),var(--sage));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem;flex-shrink:0;}
+.c-detail h4{font-weight:800;font-size:.88rem;color:var(--charcoal);text-transform:uppercase;}
+.c-detail p{font-size:.81rem;color:var(--muted);margin-top:2px;}
+.form-sec{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.form-sec h3{font-size:1rem;font-weight:800;color:var(--charcoal);margin-bottom:17px;padding-bottom:10px;border-bottom:1.5px solid var(--border);text-transform:uppercase;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:.78rem;font-weight:700;color:var(--charcoal);margin-bottom:5px;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;outline:none;transition:border .2s;background:#fff;font-family:inherit;color:var(--charcoal);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--forest);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* CART */
+.cart-panel{position:fixed;top:0;right:-420px;width:398px;height:100vh;background:#fff;z-index:9999;box-shadow:-4px 0 28px rgba(0,0,0,.1);transition:right .4s cubic-bezier(.4,0,.2,1);overflow-y:auto;}
+.cart-panel.open{right:0;}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:9998;display:none;backdrop-filter:blur(2px);}
+.cart-overlay.open{display:block;}
+.cp-header{padding:17px 21px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1;}
+.cp-header h3{font-weight:900;font-size:1rem;color:var(--charcoal);text-transform:uppercase;}
+.close-cp{background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);}
+.cp-items{padding:17px 21px;}
+.cp-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cp-item img{width:65px;height:65px;border-radius:8px;object-fit:contain;background:var(--soft);padding:4px;}
+.cp-info{flex:1;}
+.cp-name{font-weight:800;font-size:.88rem;color:var(--charcoal);text-transform:uppercase;}
+.cp-var{font-size:.74rem;color:var(--muted);}
+.cp-price{font-weight:800;color:var(--forest);font-size:.91rem;margin-top:3px;}
+.cp-footer{padding:17px 21px;border-top:1.5px solid var(--border);position:sticky;bottom:0;background:#fff;}
+.cp-total{display:flex;justify-content:space-between;font-weight:900;font-size:.98rem;color:var(--charcoal);margin-bottom:12px;text-transform:uppercase;}
+.co-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;max-width:960px;margin:0 auto;}
+.pay-opt{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all .25s;margin-bottom:9px;}
+.pay-opt.sel,.pay-opt:hover{border-color:var(--forest);background:rgba(26,62,45,.04);}
+.pay-opt input{width:16px;height:16px;accent-color:var(--forest);}
+.pay-icon{font-size:1.25rem;}
+.sum-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.91rem;}
+.sum-row.total{font-weight:900;font-size:1.02rem;color:var(--forest);border:none;padding-top:11px;text-transform:uppercase;}
+.cart-item-row{background:#fff;border-radius:14px;padding:17px;display:flex;align-items:center;gap:17px;margin-bottom:13px;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid var(--border);}
+.ci-img{width:80px;height:80px;border-radius:8px;object-fit:contain;background:var(--soft);padding:5px;}
+.empty-state,.order-success{text-align:center;padding:68px 20px;max-width:440px;margin:0 auto;}
+.empty-icon,.success-icon{font-size:3.2rem;margin-bottom:15px;}
+.order-success h2{font-size:1.65rem;font-weight:900;color:var(--forest);margin-bottom:10px;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--forest);color:#fff;padding:10px 24px;border-radius:6px;font-weight:700;font-size:.86rem;z-index:99999;transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 5px 18px rgba(26,62,45,.32);text-transform:uppercase;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#0d1f13,#122018);color:rgba(255,255,255,.75);padding:52px 5% 26px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px;}
+.footer-brand p{font-size:.82rem;line-height:1.78;margin-top:12px;color:rgba(255,255,255,.5);}
+.footer-col h4{font-size:.88rem;font-weight:900;color:#fff;margin-bottom:13px;text-transform:uppercase;letter-spacing:.5px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:7px;}
+.footer-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.82rem;transition:color .25s;}
+.footer-col ul li a:hover{color:var(--sage);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.42);}
+.footer-logo{height:48px;width:auto;object-fit:contain;margin-bottom:10px;}
+
+@media(max-width:768px){
+  .hero-slider{height:70vh;}
+  .slide-content h1{font-size:2rem;}
+  .slide-content{padding:0 5%;}
+  .hero-logo img{height:46px;}
+  .detail-grid,.about-grid,.contact-grid,.co-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .seen-inner{gap:18px;}
+  .slide-stats{gap:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <div class="announce-track">
+    <div class="announce-item">🚚 Free Shipping on Orders Over <span>₹999</span></div>
+    <div class="announce-item">🌿 Use Code: <span>HEALTHY10</span> for 10% Off</div>
+    <div class="announce-item">❄️ 100% Freeze-Dried — <span>Zero Additives</span></div>
+    <div class="announce-item">🔬 Lab Tested Every Batch — <span>Guaranteed Pure</span></div>
+    <div class="announce-item">📦 Pan-India Delivery in <span>3–5 Days</span></div>
+    <div class="announce-item">🚚 Free Shipping on Orders Over <span>₹999</span></div>
+    <div class="announce-item">🌿 Use Code: <span>HEALTHY10</span> for 10% Off</div>
+    <div class="announce-item">❄️ 100% Freeze-Dried — <span>Zero Additives</span></div>
+    <div class="announce-item">🔬 Lab Tested Every Batch — <span>Guaranteed Pure</span></div>
+    <div class="announce-item">📦 Pan-India Delivery in <span>3–5 Days</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <img src="https://i.ibb.co/DH6CN7xC/bnlogo.png" alt="Bhakti Natural Logo" class="logo-img" style="height:68px;width:auto;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.1) saturate(1.2);"/>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home');return false">Home</a></li>
+    <li><a href="#" onclick="showPage('shop');return false">Products</a></li>
+    <li><a href="#" onclick="showPage('about');return false">About Us</a></li>
+    <li><a href="#" onclick="showPage('blog');return false">Recipes & Blog</a></li>
+    <li><a href="#" onclick="showPage('contact');return false">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">🛒<span class="cart-badge" id="cartCount">0</span></button>
+    <button class="btn btn-primary" style="width:auto;padding:10px 20px;" onclick="showPage('shop')">Shop Now</button>
+  </div>
+</nav>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cp-header"><h3>🛒 Your Cart</h3><button class="close-cp" onclick="toggleCart()">✕</button></div>
+  <div class="cp-items" id="cpItems"></div>
+  <div class="cp-footer">
+    <div class="cp-total"><span>Total</span><span id="cpTotal">₹0</span></div>
+    <button class="btn btn-primary" onclick="toggleCart();showPage('checkout')">Proceed to Checkout →</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- SLIDE 1 -->
+      <div class="hero-slide">
+        <img class="bg" src="https://i.ibb.co/GQ9ysStg/bhakti-copy-6.jpg" alt="Bhakti Natural Product Lineup"/>
+        <div class="slide-content">
+          <div class="hero-logo"><img src="https://i.ibb.co/mVPfdw4V/LOGOO.png" alt="Bhakti Natural"/></div>
+          <h1>Pure Fruit Power <em>In Every Spoon</em></h1>
+          <p class="slide-sub">100% freeze-dried fruit powders. Zero sugar. Zero additives. Maximum nutrition.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+            <button class="btn-white" onclick="showPage('about')">Our Story</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="hero-slide">
+        <img class="bg" src="https://i.ibb.co/21t4QdwY/freepik-use-the-n-attached-bhakti-2873397676-1.jpg" alt="Bhakti Natural Lifestyle"/>
+        <div class="slide-content">
+          <div class="hero-logo"><img src="https://i.ibb.co/mVPfdw4V/LOGOO.png" alt="Bhakti Natural"/></div>
+          <h1>Nature's Best <em>Captured Fresh</em></h1>
+          <p class="slide-sub">Sourced at peak ripeness. Freeze-dried to lock in full nutrition, colour & flavour.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('shop')">Explore Products</button>
+            <button class="btn-white" onclick="showPage('about')">Learn More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="hero-slide">
+        <img class="bg" src="https://i.ibb.co/QFVtC5qB/banana.png" alt="Bhakti Natural Banana Powder"/>
+        <div class="slide-content">
+          <div class="hero-logo"><img src="https://i.ibb.co/mVPfdw4V/LOGOO.png" alt="Bhakti Natural"/></div>
+          <h1>Natural Energy <em>Pure Potassium</em></h1>
+          <p class="slide-sub">100% freeze-dried banana powder — perfect for smoothies, baking & baby food.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="openProduct(5)">Shop Banana Powder</button>
+            <button class="btn-white" onclick="showPage('shop')">View All</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="slider-arrow arrow-prev" onclick="moveSlide(-1)">&#8592;</button>
+    <button class="slider-arrow arrow-next" onclick="moveSlide(1)">&#8594;</button>
+    <div class="slider-dots" id="sliderDots">
+      <button class="dot active" onclick="goSlide(0)"></button>
+      <button class="dot" onclick="goSlide(1)"></button>
+      <button class="dot" onclick="goSlide(2)"></button>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">🚚 Free Shipping on ₹999+</div>
+    <div class="trust-item">🌿 No Preservatives</div>
+    <div class="trust-item">🔬 Lab Tested</div>
+    <div class="trust-item">📦 Airtight Packaging</div>
+    <div class="trust-item">↩️ Easy Returns</div>
+  </div>
+
+  <!-- AS SEEN ON -->
+  <div class="seen-bar">
+    <div class="seen-inner">
+      <span class="seen-label">As Seen On</span>
+      <div class="seen-divider"></div>
+      <div class="seen-item"><div class="seen-icon">📰</div><div class="seen-text">Times of India</div></div>
+      <div class="seen-divider"></div>
+      <div class="seen-item"><div class="seen-icon">💊</div><div class="seen-text">HealthKart</div></div>
+      <div class="seen-divider"></div>
+      <div class="seen-item"><div class="seen-icon">🌿</div><div class="seen-text">Organic India</div></div>
+      <div class="seen-divider"></div>
+      <div class="seen-item"><div class="seen-icon">🍽️</div><div class="seen-text">Food NDTV</div></div>
+      <div class="seen-divider"></div>
+      <div class="seen-item"><div class="seen-stars">★★★★★</div><div class="seen-count">10,000+ Happy Customers</div></div>
+    </div>
+  </div>
+
+  <section style="background:#fff;">
+    <div class="section-header fade-up">
+      <div class="section-tag">Our Products</div>
+      <h2>Premium Fruit Powders</h2>
+      <p>Freeze-dried at peak ripeness to lock in maximum nutrition, flavour & colour — naturally.</p>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:32px;"><button class="btn btn-gold" onclick="showPage('shop')">View All Products →</button></div>
+  </section>
+
+  <section>
+    <div class="section-header fade-up">
+      <div class="section-tag">Why Choose Us</div>
+      <h2>The Bhakti Natural Difference</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;">
+      <div class="why-card fade-up"><div class="why-icon">❄️</div><h4>Freeze-Dried Tech</h4><p>Cold processing preserves up to 97% of nutrients, enzymes & natural flavour.</p></div>
+      <div class="why-card fade-up"><div class="why-icon">🌱</div><h4>Farm Sourced</h4><p>Fruits selected at peak ripeness from trusted Indian farms.</p></div>
+      <div class="why-card fade-up"><div class="why-icon">🔬</div><h4>Lab Tested Quality</h4><p>Every batch tested for purity, potency & safety before it reaches you.</p></div>
+      <div class="why-card fade-up"><div class="why-icon">📦</div><h4>Airtight Packaging</h4><p>Moisture-proof packaging keeps freshness for 24 months.</p></div>
+    </div>
+  </section>
+
+  <section style="background:#fff;">
+    <div class="section-header fade-up"><div class="section-tag">Customer Love</div><h2>What Our Customers Say</h2></div>
+    <div class="reviews-grid" id="homeReviews"></div>
+  </section>
+
+  <section>
+    <div class="section-header fade-up"><div class="section-tag">Recipes & Tips</div><h2>From Our Kitchen</h2></div>
+    <div class="blog-grid" id="homeBlog"></div>
+    <div style="text-align:center;margin-top:32px;"><button class="btn btn-outline" onclick="showPage('blog')">See All Recipes →</button></div>
+  </section>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <section>
+    <div class="section-header fade-up"><div class="section-tag">Our Collection</div><h2>Shop All Products</h2><p>Pure, natural fruit powders — perfect for smoothies, baking, cooking & daily wellness.</p></div>
+    <div class="products-grid" id="shopGrid"></div>
+  </section>
+</div>
+
+<!-- DETAIL -->
+<div class="page" id="page-detail">
+  <section>
+    <button onclick="showPage('shop')" style="background:none;border:none;cursor:pointer;color:var(--forest);font-weight:700;font-size:.86rem;margin-bottom:20px;display:inline-flex;align-items:center;gap:5px;text-transform:uppercase;">← Back to Shop</button>
+    <div class="detail-grid" id="detailContent"></div>
+    <div style="margin-top:52px;">
+      <div class="section-header" style="text-align:left;margin-bottom:24px;"><div class="section-tag">Reviews</div><h2 style="font-size:1.5rem;">Customer Reviews</h2></div>
+      <div class="reviews-grid" id="detailReviews"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <section>
+    <div class="section-header"><div class="section-tag">My Cart</div><h2>Shopping Cart</h2></div>
+    <div style="max-width:840px;margin:0 auto;"><div id="cartItems"></div><div id="cartSummaryBox"></div></div>
+  </section>
+</div>
+
+<!-- CHECKOUT -->
+<div class="page" id="page-checkout">
+  <section>
+    <div class="section-header"><div class="section-tag">Checkout</div><h2>Complete Your Order</h2></div>
+    <div id="checkoutContent"></div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <section>
+    <div class="about-grid">
+      <div class="about-img-stack fade-up">
+        <img src="https://i.ibb.co/HT8fVdZV/freepik-role-senior-art-director-2870946441-1.jpg" alt="Bhakti Natural"/>
+        <img src="https://i.ibb.co/j9049rdQ/freepik-use-the-6-attached-bhakti-2873143550.jpg" alt="Natural Powders"/>
+      </div>
+      <div class="fade-up">
+        <div class="section-tag">Our Story</div>
+        <h2 style="font-size:1.9rem;margin:10px 0 15px;line-height:1.2;">Rooted in <span style="color:var(--forest);">Nature</span>, Driven by Purity</h2>
+        <p style="color:var(--muted);line-height:1.82;margin-bottom:13px;">Bhakti Natural was born from a deep belief that nature's fruits are medicine. We capture the full nutritional power of our fruits using advanced freeze-drying technology — no heat, no preservatives, no compromise.</p>
+        <div class="val-grid">
+          <div class="val-card"><div class="val-icon">🌾</div><h4>Farm to Table</h4><p>Direct sourcing from trusted farms</p></div>
+          <div class="val-card"><div class="val-icon">💚</div><h4>No Chemicals</h4><p>Zero additives or preservatives</p></div>
+          <div class="val-card"><div class="val-icon">🏆</div><h4>Premium Quality</h4><p>Every batch lab tested</p></div>
+          <div class="val-card"><div class="val-icon">♻️</div><h4>Eco Packaging</h4><p>Sustainable, recyclable materials</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:#fff;">
+    <div class="section-header fade-up"><div class="section-tag">Customer Love</div><h2>Our Happy Community</h2></div>
+    <div class="reviews-grid" id="aboutReviews"></div>
+  </section>
+</div>
+
+<!-- BLOG -->
+<div class="page" id="page-blog">
+  <section>
+    <div class="section-header fade-up"><div class="section-tag">Recipes & Wellness</div><h2>Tips, Recipes & Inspiration</h2><p>Discover creative ways to use Bhakti Natural powders in your everyday life.</p></div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="section-header fade-up"><div class="section-tag">Get In Touch</div><h2>We'd Love to Hear From You</h2></div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <h3 style="font-size:1.1rem;font-weight:900;color:var(--charcoal);margin-bottom:19px;text-transform:uppercase;">Contact Information</h3>
+        <div class="c-detail"><div class="c-icon">📍</div><div><h4>Address</h4><p>Surat, Gujarat, India – 395001</p></div></div>
+        <div class="c-detail"><div class="c-icon">📞</div><div><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+        <div class="c-detail"><div class="c-icon">✉️</div><div><h4>Email</h4><p>hello@bhaktinatural.in</p></div></div>
+        <div class="c-detail"><div class="c-icon">🕐</div><div><h4>Working Hours</h4><p>Mon – Sat: 9:00 AM – 6:00 PM</p></div></div>
+        <img src="https://i.ibb.co/27jb3L1M/freepik-use-the-attached-bhakti-n-2872841845.jpg" style="width:100%;border-radius:14px;margin-top:17px;box-shadow:var(--shadow);" alt="Bhakti Natural"/>
+      </div>
+      <div class="form-sec fade-up">
+        <h3>Send Us a Message</h3>
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Enter your name"/></div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="Enter your email"/></div>
+        <div class="fg"><label>Subject</label><input type="text" placeholder="How can we help?"/></div>
+        <div class="fg"><label>Message</label><textarea style="width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;resize:vertical;min-height:112px;outline:none;font-family:inherit;" placeholder="Write your message..."></textarea></div>
+        <button class="btn btn-primary" onclick="showToast('Message sent! We will get back to you soon 💚')">Send Message</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://i.ibb.co/DH6CN7xC/bnlogo.png" alt="Bhakti Natural" class="footer-logo"/>
+      <p>Pure freeze-dried fruit powders crafted with love and nature's finest ingredients. Nourish your body, the natural way.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="#" onclick="showPage('home');return false">Home</a></li>
+      <li><a href="#" onclick="showPage('shop');return false">Shop</a></li>
+      <li><a href="#" onclick="showPage('about');return false">About Us</a></li>
+      <li><a href="#" onclick="showPage('blog');return false">Blog</a></li>
+      <li><a href="#" onclick="showPage('contact');return false">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Products</h4><ul>
+      <li><a href="#">Guava Powder</a></li>
+      <li><a href="#">Mango Powder</a></li>
+      <li><a href="#">Strawberry Powder</a></li>
+      <li><a href="#">Pineapple Powder</a></li>
+      <li><a href="#">Banana Powder</a></li>
+      <li><a href="#">Chiku Powder</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Support</h4><ul>
+      <li><a href="#">Track Order</a></li>
+      <li><a href="#">Returns Policy</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Bhakti Natural. All rights reserved. Made with 💚 in Surat, India.</p>
+    <p>🔒 Secure Payments | 🚚 Pan-India Delivery</p>
+  </div>
+</footer>
+
+<script>
+let curSlide=0,totalSlides=3,autoSlide;
+function goSlide(n){
+  curSlide=n;
+  document.getElementById('slidesTrack').style.transform=`translateX(-${curSlide*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===curSlide));
+}
+function moveSlide(dir){curSlide=(curSlide+dir+totalSlides)%totalSlides;goSlide(curSlide);resetAuto();}
+function resetAuto(){clearInterval(autoSlide);autoSlide=setInterval(()=>{curSlide=(curSlide+1)%totalSlides;goSlide(curSlide);},5000);}
+autoSlide=setInterval(()=>{curSlide=(curSlide+1)%totalSlides;goSlide(curSlide);},5000);
+
+const products=[
+  {id:1,name:"Pineapple Powder",tagline:"Tropical Enzyme Powerhouse",price:839,orig:999,img:"https://i.ibb.co/5hbj6Qq7/bhakti-copy-3.jpg",badge:"New Arrival",weights:["100g","250g","500g"],desc:"Our Pineapple Powder is made from 100% freeze-dried ripe pineapples, bursting with bromelain — a natural enzyme known for digestion support and anti-inflammatory benefits.",where:"Smoothies, tropical juices, marinades, salad dressings, pineapple upside-down cake, yogurt bowls, ice creams, cocktails, face masks.",how:"Mix 1–2 teaspoons in water, juice, or smoothie. Great in marinades to tenderise meat naturally.",benefits:["Rich in bromelain — supports digestion","High Vitamin C content — boosts immunity","Natural tropical flavour","Excellent for tenderising meat","No preservatives — shelf stable 24 months"],rating:4.8,revCount:74},
+  {id:2,name:"Strawberry Powder",tagline:"Berry Bliss, Bottled Pure",price:869,orig:1029,img:"https://i.ibb.co/N6P3mRBM/bhakti-copy-4.jpg",badge:"Best Seller",weights:["100g","250g","500g"],desc:"Vibrant, sweet & loaded with antioxidants — our Strawberry Powder brings the freshest berry experience to your kitchen.",where:"Milkshakes, protein shakes, whipped creams, macarons, cheesecake fillings, pancake batter, granola, strawberry cake.",how:"Add 1–2 teaspoons to your preferred beverage or recipe. Works cold or hot.",benefits:["High in Vitamin C and manganese","Rich in anthocyanins — powerful antioxidants","Natural pink colour — no artificial dyes","Supports heart health and radiant skin","Dissolves instantly, no clumping"],rating:4.9,revCount:112},
+  {id:3,name:"Mango Powder",tagline:"King of Fruits, Purest Form",price:879,orig:1049,img:"https://i.ibb.co/DHrt3wnS/freepik-role-senior-art-director-2870946441-1.jpg",badge:"Premium",weights:["100g","250g","500g"],desc:"Experience the king of fruits year-round. Crafted from handpicked Alphonso mangoes, freeze-dried at peak ripeness.",where:"Mango lassi, desserts, ice creams, mango cake, cheesecakes, overnight oats, salad dressings, marinades.",how:"Use 1–3 teaspoons per serving. Blend into smoothies, stir into yogurt, fold into batters.",benefits:["Loaded with Vitamin A & C","Natural digestive enzymes","Rich tropical aroma and authentic taste","Boosts skin health and immunity","Preservative-free, shelf stable 24 months"],rating:4.9,revCount:198},
+  {id:4,name:"Guava Powder",tagline:"Tropical Immunity Booster",price:849,orig:999,img:"https://i.ibb.co/603Xsjgx/freepik-use-the-attached-bhakti-n-2873082385.jpg",badge:"Fan Favourite",weights:["100g","250g","500g"],desc:"Our premium Guava Powder is made from 100% freeze-dried ripe guavas. Rich in Vitamin C, dietary fibre & antioxidants.",where:"Smoothies, juices, yogurt bowls, ice creams, cakes, energy bars, herbal teas, baby food, face masks.",how:"Mix 1–2 teaspoons in water, milk, smoothie, or any recipe.",benefits:["Richest natural source of Vitamin C","High dietary fibre — supports gut health","Powerful antioxidants","No added sugar or preservatives","Long shelf life — up to 24 months"],rating:4.8,revCount:124},
+  {id:5,name:"Banana Powder",tagline:"Natural Energy, Pure Potassium Boost",price:849,orig:999,img:"https://i.ibb.co/6R6L7mPT/image.jpg",badge:"New Arrival",weights:["100g","250g","500g"],desc:"Our Banana Powder is made from 100% freeze-dried ripe bananas — rich in potassium, natural sugars & dietary fibre.",where:"Smoothies, protein shakes, banana bread, pancakes, oatmeal, baby food, energy bars, ice creams.",how:"Mix 1–2 teaspoons in milk, water, or smoothie. Add to batter for baking.",benefits:["Rich in potassium — supports heart & muscle health","Natural energy booster","High dietary fibre — aids digestion","No added sugar or preservatives","Great for baby food & senior nutrition"],rating:4.7,revCount:38},
+  {id:6,name:"Chiku Powder",tagline:"Sweet Sapota, Nature's Hidden Gem",price:859,orig:1019,img:"https://i.ibb.co/PG6xbfdn/image.jpg",badge:"New Arrival",weights:["100g","250g","500g"],desc:"Our Chiku (Sapota) Powder is crafted from 100% freeze-dried ripe chiku — packed with natural sugars, fibre & essential minerals.",where:"Smoothies, milkshakes, chiku ice cream, halwa, kheer, energy bars, oatmeal, baby food.",how:"Mix 1–2 teaspoons in milk, smoothie, or dessert recipe. Use as a natural sweetener in baking.",benefits:["Rich in dietary fibre","Natural source of iron & calcium","Caramel-like sweetness — perfect natural sweetener","Antioxidant-rich — boosts immunity","No preservatives, no added sugar"],rating:4.8,revCount:21}
+];
+
+const reviews=[
+  {name:"Priya Sharma",loc:"Mumbai",prod:"Pineapple Powder",rating:5,text:"I add this to my morning smoothie every day. The taste is so authentic — like biting into a fresh pineapple!",av:"P"},
+  {name:"Rahul Mehta",loc:"Delhi",prod:"Mango Powder",rating:5,text:"The mango powder is extraordinary. I used it in my mango cheesecake and the colour and flavour were incredible.",av:"R"},
+  {name:"Ananya Patel",loc:"Surat",prod:"Strawberry Powder",rating:5,text:"Perfect for my protein shakes! Beautiful colour and spot-on taste. Very happy with Bhakti Natural.",av:"A"},
+  {name:"Dr. Kavita Joshi",loc:"Pune",prod:"Guava Powder",rating:5,text:"As a nutritionist, I recommend Bhakti Natural to my clients. Quality is unmatched.",av:"K"},
+  {name:"Suresh Nair",loc:"Bangalore",prod:"Mango Powder",rating:4,text:"Great product! Very natural taste. Packaging is premium and the powder doesn't clump.",av:"S"},
+  {name:"Meera Gupta",loc:"Ahmedabad",prod:"Strawberry Powder",rating:5,text:"My strawberry macarons are now famous among my friends! Thank you Bhakti Natural 💚",av:"M"}
+];
+
+const blogs=[
+  {tag:"Recipe",title:"5 Ways to Use Guava Powder in Your Morning Routine",excerpt:"Start your day with a burst of Vitamin C. From smoothie bowls to guava chai.",img:"https://i.ibb.co/8nMYmjfm/freepik-use-the-n-attached-bhakti-2873193924.jpg"},
+  {tag:"Wellness",title:"Why Freeze-Drying Beats Sun-Drying for Nutrition",excerpt:"Learn why our freeze-drying process preserves up to 97% of nutrients.",img:"https://i.ibb.co/ZzZ4XzMD/freepik-use-the-6-attached-bhakti-2873366296.jpg"},
+  {tag:"Recipe",title:"The Perfect Mango Lassi Cake with Bhakti Mango Powder",excerpt:"Take the classic mango lassi and turn it into a showstopper cake.",img:"https://i.ibb.co/j9049rdQ/freepik-use-the-6-attached-bhakti-2873143550.jpg"},
+  {tag:"Tips",title:"How to Store Your Fruit Powder for Maximum Freshness",excerpt:"Simple tips to keep your Bhakti Natural powders potent and fresh.",img:"https://i.ibb.co/Q7YDb3k8/freepik-use-the-n-attached-bhakti-2873397676.jpg"},
+  {tag:"Recipe",title:"Pineapple Overnight Oats — A Nutritionist-Approved Breakfast",excerpt:"Quick, delicious & packed with bromelain. Make these the night before.",img:"https://i.ibb.co/FkZ7kD9y/freepik-use-the-6-attached-bhakti-2873143550.jpg"},
+  {tag:"Wellness",title:"The Role of Fruit Powders in Modern Ayurvedic Wellness",excerpt:"Discover how concentrated fruit powders align with Ayurvedic principles.",img:"https://i.ibb.co/YFNXXJVX/freepik-use-the-6-attached-bhakti-2873215536.png"}
+];
+
+let cart=[],currentProd=null,curWeight='100g',curQty=1;
+
+function addToCart(id,weight,qty=1){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id&&x.weight===weight);
+  if(ex)ex.qty+=qty;else cart.push({...p,weight,qty});
+  updateCartUI();showToast(`✓ ${p.name} (${weight}) added to cart!`);
+}
+function removeFromCart(id,weight){cart=cart.filter(x=>!(x.id===id&&x.weight===weight));updateCartUI();renderCartPage();}
+function updateCartQty(id,weight,d){
+  const it=cart.find(x=>x.id===id&&x.weight===weight);
+  if(it){it.qty+=d;if(it.qty<1)removeFromCart(id,weight);}
+  updateCartUI();renderCartPage();
+}
+function cartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0);}
+function updateCartUI(){
+  const cnt=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=cnt;
+  const el=document.getElementById('cpItems');
+  if(!cart.length){el.innerHTML='<div style="text-align:center;padding:34px 0;color:var(--muted);">Your cart is empty 🛒</div>';return;}
+  el.innerHTML=cart.map(i=>`<div class="cp-item"><img src="${i.img}" alt="${i.name}"/><div class="cp-info"><div class="cp-name">${i.name}</div><div class="cp-var">${i.weight} × ${i.qty}</div><div class="cp-price">₹${(i.price*i.qty).toLocaleString()}</div></div><button onclick="removeFromCart(${i.id},'${i.weight}')" style="background:none;border:none;cursor:pointer;color:#c0392b;">✕</button></div>`).join('');
+  document.getElementById('cpTotal').textContent='₹'+cartTotal().toLocaleString();
+}
+function toggleCart(){
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='cart')renderCartPage();
+  if(name==='checkout')renderCheckout();
+  setTimeout(observeFadeUps,80);
+}
+function mkCard(p){
+  const d=document.createElement('div');
+  d.className='product-card fade-up';
+  d.innerHTML=`<div class="prod-badge">${p.badge}</div><div class="prod-img-wrap"><img class="prod-img" src="${p.img}" alt="${p.name}" loading="lazy"/></div><div class="prod-body"><div class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))} <span style="color:var(--muted);font-size:.74rem;">(${p.revCount})</span></div><div class="prod-name">${p.name}</div><div class="prod-tagline">${p.tagline}</div><div class="prod-price">₹${p.price.toLocaleString()} <s>₹${p.orig.toLocaleString()}</s></div><div class="prod-actions"><button class="btn btn-primary" onclick="addToCart(${p.id},'100g');event.stopPropagation()">🛒 Add to Cart</button><button class="btn btn-outline btn-sm" onclick="openProduct(${p.id})">View Details</button></div></div>`;
+  return d;
+}
+function initGrids(){
+  const fg=document.getElementById('featuredGrid'),sg=document.getElementById('shopGrid');
+  products.forEach(p=>{fg.appendChild(mkCard(p));sg.appendChild(mkCard(p));});
+}
+function openProduct(id){currentProd=products.find(p=>p.id===id);curWeight='100g';curQty=1;renderDetail();showPage('detail');}
+function renderDetail(){
+  const p=currentProd;
+  document.getElementById('detailContent').innerHTML=`<div class="detail-img-box fade-up"><img src="${p.img}" alt="${p.name}" style="width:100%;max-height:420px;object-fit:contain;"/></div><div class="fade-up"><div class="section-tag">${p.badge}</div><h1 style="margin-top:8px;font-size:1.8rem;">${p.name}</h1><p style="color:var(--muted);font-size:.91rem;margin-top:6px;">${p.tagline}</p><div class="stars" style="font-size:.93rem;margin:10px 0;">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))} <span style="color:var(--muted);font-size:.8rem;">${p.rating} · ${p.revCount} reviews</span></div><div class="detail-price">₹${p.price.toLocaleString()} <s>₹${p.orig.toLocaleString()}</s></div><div style="font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:7px;text-transform:uppercase;">Select Weight:</div><div class="weight-options">${p.weights.map(w=>`<button class="w-btn ${w==='100g'?'active':''}" onclick="selWeight('${w}',this)">${w}</button>`).join('')}</div><div class="qty-wrap"><span style="font-size:.8rem;font-weight:800;text-transform:uppercase;">Quantity:</span><button class="q-btn" onclick="chgQty(-1)">−</button><span id="qtyNum" style="font-size:.98rem;font-weight:800;min-width:26px;text-align:center;">1</span><button class="q-btn" onclick="chgQty(1)">+</button></div><div style="display:flex;gap:10px;margin-bottom:20px;"><button class="btn btn-primary" style="flex:1;" onclick="addToCart(${p.id},curWeight,curQty)">🛒 Add to Cart</button><button class="btn btn-gold" style="flex:1;" onclick="addToCart(${p.id},curWeight,curQty);showPage('checkout')">Buy Now →</button></div><div class="tab-btns"><button class="tab-btn active" onclick="swTab(this,'td1')">Description</button><button class="tab-btn" onclick="swTab(this,'td2')">Where to Use</button><button class="tab-btn" onclick="swTab(this,'td3')">How to Use</button><button class="tab-btn" onclick="swTab(this,'td4')">Benefits</button></div><div class="tab-pane active" id="td1"><p>${p.desc}</p></div><div class="tab-pane" id="td2"><div class="use-grid">${p.where.split(',').map(u=>`<div class="use-card">🍃 ${u.trim()}</div>`).join('')}</div></div><div class="tab-pane" id="td3"><p>${p.how}</p></div><div class="tab-pane" id="td4"><ul class="ben-list">${p.benefits.map(b=>`<li>${b}</li>`).join('')}</ul></div></div>`;
+  const dr=document.getElementById('detailReviews');dr.innerHTML='';
+  reviews.filter(r=>r.prod===p.name).forEach(r=>dr.appendChild(mkReview(r)));
+  setTimeout(observeFadeUps,80);
+}
+function selWeight(w,btn){curWeight=w;document.querySelectorAll('.w-btn').forEach(b=>b.classList.toggle('active',b===btn));}
+function chgQty(d){curQty=Math.max(1,curQty+d);document.getElementById('qtyNum').textContent=curQty;}
+function swTab(btn,id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-pane').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.getElementById(id).classList.add('active');}
+function mkReview(r){
+  const d=document.createElement('div');d.className='rev-card fade-up';
+  d.innerHTML=`<div class="rev-head"><div class="rev-avatar">${r.av}</div><div><div class="rev-name">${r.name}</div><div class="rev-loc">${r.loc}</div></div></div><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><div class="rev-text">"${r.text}"</div><div class="rev-prod">✓ Verified · ${r.prod}</div>`;
+  return d;
+}
+function initReviews(){
+  const hr=document.getElementById('homeReviews'),ar=document.getElementById('aboutReviews');
+  reviews.slice(0,3).forEach(r=>hr.appendChild(mkReview(r)));
+  reviews.slice(3).forEach(r=>ar.appendChild(mkReview(r)));
+}
+function initBlog(){
+  const bg=document.getElementById('blogGrid'),hb=document.getElementById('homeBlog');
+  blogs.forEach((b,i)=>{
+    const d=document.createElement('div');d.className='blog-card fade-up';
+    d.innerHTML=`<div class="blog-img"><img src="${b.img}" alt="${b.title}" loading="lazy"/></div><div class="blog-body"><div class="blog-tag">${b.tag}</div><div class="blog-title">${b.title}</div><div class="blog-excerpt">${b.excerpt}</div><button style="margin-top:10px;background:none;border:none;color:var(--forest);font-weight:700;cursor:pointer;font-size:.83rem;text-transform:uppercase;">Read More →</button></div>`;
+    bg.appendChild(d);if(i<3)hb.appendChild(d.cloneNode(true));
+  });
+}
+function renderCartPage(){
+  const ci=document.getElementById('cartItems'),cs=document.getElementById('cartSummaryBox');
+  if(!cart.length){ci.innerHTML=`<div class="empty-state"><div class="empty-icon">🛒</div><h3>Your cart is empty</h3><p style="color:var(--muted);margin:10px 0 20px;">Add some natural goodness!</p><button class="btn btn-primary" style="width:auto;padding:13px 28px;margin:0 auto;display:block;" onclick="showPage('shop')">Start Shopping</button></div>`;cs.innerHTML='';return;}
+  ci.innerHTML=cart.map(i=>`<div class="cart-item-row"><img class="ci-img" src="${i.img}" alt="${i.name}"/><div style="flex:1;"><div style="font-weight:800;color:var(--charcoal);text-transform:uppercase;">${i.name}</div><div style="font-size:.78rem;color:var(--muted);">Weight: ${i.weight}</div></div><div style="display:flex;align-items:center;gap:9px;"><button class="q-btn" onclick="updateCartQty(${i.id},'${i.weight}',-1)">−</button><span style="font-weight:800;min-width:20px;text-align:center;">${i.qty}</span><button class="q-btn" onclick="updateCartQty(${i.id},'${i.weight}',1)">+</button></div><div style="font-weight:900;color:var(--forest);min-width:70px;text-align:right;">₹${(i.price*i.qty).toLocaleString()}</div><button onclick="removeFromCart(${i.id},'${i.weight}')" style="background:none;border:none;cursor:pointer;color:#c0392b;margin-left:5px;">🗑️</button></div>`).join('');
+  const sub=cartTotal(),ship=sub>=999?0:60;
+  cs.innerHTML=`<div class="form-sec" style="margin-top:20px;"><h3>Order Summary</h3><div class="sum-row"><span>Subtotal</span><span>₹${sub.toLocaleString()}</span></div><div class="sum-row"><span>Shipping</span><span>${ship===0?'<span style="color:var(--forest);">FREE</span>':'₹'+ship}</span></div><div class="sum-row total"><span>Total</span><span>₹${(sub+ship).toLocaleString()}</span></div><button class="btn btn-primary" style="margin-top:13px;" onclick="showPage('checkout')">Proceed to Checkout →</button></div>`;
+}
+function renderCheckout(){
+  const cc=document.getElementById('checkoutContent');
+  if(!cart.length){cc.innerHTML=`<div class="empty-state"><div class="empty-icon">🛒</div><h3>Cart is empty</h3><button class="btn btn-primary" style="width:auto;padding:13px 28px;margin:16px auto 0;display:block;" onclick="showPage('shop')">Start Shopping</button></div>`;return;}
+  const sub=cartTotal(),ship=sub>=999?0:60,tot=sub+ship;
+  cc.innerHTML=`<div class="co-grid"><div><div class="form-sec" style="margin-bottom:20px;"><h3>📦 Delivery Address</h3><div class="form-row"><div class="fg"><label>First Name</label><input placeholder="First name"/></div><div class="fg"><label>Last Name</label><input placeholder="Last name"/></div></div><div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div><div class="fg"><label>Email</label><input type="email" placeholder="email@example.com"/></div><div class="fg"><label>Address</label><input placeholder="House/Flat, Street, Area"/></div><div class="form-row"><div class="fg"><label>City</label><input placeholder="City"/></div><div class="fg"><label>PIN Code</label><input placeholder="395001"/></div></div><div class="fg"><label>State</label><select><option>Gujarat</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Rajasthan</option></select></div></div><div class="form-sec"><h3>💳 Payment Method</h3><div class="pay-opt sel" id="po-upi" onclick="selPay('upi')"><input type="radio" name="pay" checked/><span class="pay-icon">📱</span><label style="cursor:pointer;font-weight:600;">UPI (GPay, PhonePe, Paytm)</label></div><div class="pay-opt" id="po-card" onclick="selPay('card')"><input type="radio" name="pay"/><span class="pay-icon">💳</span><label style="cursor:pointer;font-weight:600;">Credit / Debit Card</label></div><div class="pay-opt" id="po-nb" onclick="selPay('nb')"><input type="radio" name="pay"/><span class="pay-icon">🏦</span><label style="cursor:pointer;font-weight:600;">Net Banking</label></div><div class="pay-opt" id="po-cod" onclick="selPay('cod')"><input type="radio" name="pay"/><span class="pay-icon">💵</span><label style="cursor:pointer;font-weight:600;">Cash on Delivery</label></div><div id="payF" style="margin-top:4px;"></div><button class="btn btn-primary" style="margin-top:13px;" onclick="placeOrder()">🔒 Place Order · ₹${tot.toLocaleString()}</button><p style="text-align:center;font-size:.74rem;color:var(--muted);margin-top:8px;">🔒 100% Secure & Encrypted Payment</p></div></div><div class="form-sec" style="position:sticky;top:78px;"><h3>Order Summary</h3>${cart.map(i=>`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);align-items:center;"><img src="${i.img}" style="width:48px;height:48px;border-radius:6px;object-fit:contain;background:var(--soft);padding:3px;"/><div style="flex:1;"><div style="font-weight:700;font-size:.84rem;text-transform:uppercase;">${i.name}</div><div style="font-size:.74rem;color:var(--muted);">${i.weight} × ${i.qty}</div></div><span style="font-weight:800;color:var(--forest);">₹${(i.price*i.qty).toLocaleString()}</span></div>`).join('')}<div class="sum-row" style="margin-top:9px;"><span>Subtotal</span><span>₹${sub.toLocaleString()}</span></div><div class="sum-row"><span>Shipping</span><span>${ship===0?'<span style="color:var(--forest);">FREE</span>':'₹'+ship}</span></div><div class="sum-row total"><span>Total</span><span>₹${tot.toLocaleString()}</span></div></div></div>`;
+  showPayF('upi');
+}
+function selPay(t){['upi','card','nb','cod'].forEach(x=>{const el=document.getElementById('po-'+x);if(el)el.classList.toggle('sel',x===t);});showPayF(t);}
+function showPayF(t){
+  const pf=document.getElementById('payF');if(!pf)return;
+  if(t==='upi')pf.innerHTML=`<div class="fg"><label>UPI ID</label><input placeholder="yourname@upi"/></div>`;
+  else if(t==='card')pf.innerHTML=`<div class="fg"><label>Card Number</label><input placeholder="XXXX XXXX XXXX XXXX"/></div><div class="form-row"><div class="fg"><label>Expiry</label><input placeholder="MM/YY"/></div><div class="fg"><label>CVV</label><input type="password" placeholder="***"/></div></div>`;
+  else if(t==='nb')pf.innerHTML=`<div class="fg"><label>Select Bank</label><select><option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Bank</option></select></div>`;
+  else pf.innerHTML=`<div style="background:var(--soft);border-radius:8px;padding:12px;font-size:.83rem;color:var(--muted);">💵 Pay when your order arrives. ₹40 COD fee applies.</div>`;
+}
+function placeOrder(){
+  cart=[];updateCartUI();
+  const order='BN'+Math.floor(Math.random()*900000+100000);
+  document.getElementById('checkoutContent').innerHTML=`<div class="order-success"><div class="success-icon">🎉</div><h2>Order Placed!</h2><p style="color:var(--muted);line-height:1.78;margin:13px 0;">Thank you for choosing <strong>Bhakti Natural</strong>! Your order will be shipped within 1–2 business days.</p><div style="background:var(--soft);border-radius:10px;padding:17px;margin:18px 0;border:1px solid var(--border);"><div style="font-weight:800;color:var(--charcoal);margin-bottom:5px;text-transform:uppercase;">Order #${order}</div><div style="font-size:.83rem;color:var(--muted);">Estimated Delivery: 3–5 Business Days</div></div><button class="btn btn-primary" style="width:auto;padding:13px 28px;margin:0 auto;display:block;" onclick="showPage('home')">Continue Shopping →</button></div>`;
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+function observeFadeUps(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));
+}
+initGrids();initReviews();initBlog();updateCartUI();
+setTimeout(observeFadeUps,120);
+</script>
+</body>
+</html>
